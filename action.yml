@@ -1,0 +1,34 @@
+# https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+
+name: Create Release
+description: Create a release for a tag in your repository
+
+inputs:
+  token:
+    description: 'The token with access to your repository scoped in as a secret'
+    required: true
+  tag-name:
+    description: 'The name of the tag. This should come from the webhook payload, `github.GITHUB_REF` when a user pushes a new tag'
+    required: true
+  release-name:
+    description: 'The name of the release. For example, `Release v1.0.1`'
+    required: false
+  body:
+    description: 'Text describing the contents of the tag.'
+    required: false
+  draft:
+    description: '`true` to create a draft (unpublished) release, `false` to create a published one. Default: `false`'
+    required: false
+    default: false
+  prerelease:
+    description: 'Automatically sets to `true` when `-` is present in tag. For example, `v0.1.0-alpha.1`'
+    required: false
+    default: false
+
+runs:
+  using: node24
+  main: dist/index.mjs
+
+branding:
+  icon: tag
+  color: gray-dark
